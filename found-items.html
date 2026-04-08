@@ -1,0 +1,15 @@
+<!-- Loops through the items and displays name, short name, adn description from menu-->
+
+<ul>
+    <li ng-repeat="item in found track by $index">
+        {{ item.name }}, 
+        {{ item.short_name }},  
+        {{ item.description }}
+        <!-- make sure to remove the item from the list when user clicks button-->
+        <button ng-click="onRemove({index: $index})">
+            Nope, Ditch this one!
+        </button>
+    </li>
+</ul>
+
+<p ng-if="found.length === 0">Nothing found here</p>

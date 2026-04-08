@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Narrow Down Your Menu Choice</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="styles/bootstrap.min.css">
+    <link rel="stylesheet" href="styles/styles.css">
+  </head>
+  <!--Use the AngularJS app and controller -->
+<body ng-app="NarrowItDownApp" ng-controller="NarrowItDownController as self">
+   <div class="container">
+    <h1>Narrow Down Your Chinese Menu Choice</h1>
+    <!-- Need to bind the search box with the searchTerm on the controller in app-->
+    <div class="form-group">
+      <input type="text" placeholder="search term" class="form-control" ng-model="self.searchTerm">
+    </div>
+    <!-- Button needs to trigger the search when user clicks it-->
+    <div class="form-group narrow-button">
+      <button class="btn btn-primary" ng-click="self.narrowItDown()">Narrow It Down For Me!</button>
+    </div>
+    <br>
+    <!-- added to fix the layout - results display below the text bar & button-->
+    <div style="clear: both;"></div>
+    <!-- Display the list of matched menu items based on user's input-->
+    <found-items items="self.found" on-remove="self.removeItem(index)"></found-items>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="app.js"></script>
+  
+
+</body>
+</html>
